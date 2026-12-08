@@ -1,23 +1,29 @@
 # Signal Routing Proto
 
-Technical prototype for **signal-level** AI evaluation and deterministic ICP / data-cleanliness scoring. It includes payload examples, an AI by Workato Analyze text prompt, scoring modules, and **reference** ZoomInfo / NeverBounce modules for an assumed upstream person-level data-quality process.
+Technical prototype for **signal-level** AI evaluation and deterministic ICP / data-cleanliness scoring. Includes payload examples, an AI by Workato Analyze text prompt, scoring modules, and **reference** ZoomInfo / NeverBounce modules for an assumed upstream person-level data-quality process.
 
-## What this repository demonstrates
+**Public repo:** https://github.com/quietbuilds1234/signal-routing-proto
+
+## What this repository implements
 
 - Structured AI evaluation of a buying signal (prompt + example outputs).
-- Deterministic JavaScript scoring for ICP and data cleanliness.
+- Deterministic JavaScript scoring for ICP and data cleanliness (`scoring/score_signal.js`).
 - Representative Marketo-style input payloads and illustrative outputs/errors.
 - Reference contracts for upstream ZoomInfo enrichment and NeverBounce verification (mocked locally; not live vendor calls).
 
-## Proposed end-to-end architecture (designed / assumed — not deployed here)
+This repo does **not** implement Workato recipes, Salesforce Create, Contact status automation, Slack notifications, or Marketo callbacks.
 
-1. **Upstream person-level process (assumed):** When a person is created in Marketo, a separate global data-quality program runs ZoomInfo contact/company enrichment as appropriate and NeverBounce email verification, stores those results on the Marketo person, and syncs the person to Salesforce.
-2. **Marketo eligibility gate (assumed):** Before a qualifying activity generates a webhook, Marketo checks that the person has Salesforce Contact and Account IDs and meets applicable person-level data-quality / suppression requirements. Exact policy is **not** defined by this prototype. Fail → **no webhook** (upstream suppression, not Workato routing). Catch-all / unknown email results must not be treated as automatically invalid.
-3. **Signal webhook:** For eligible people, Marketo sends one qualifying signal to Workato with signal details, person/company attributes, Salesforce IDs, and previously stored ZoomInfo / NeverBounce results.
-4. **Signal-level Workato recipe (proposed):** Validate required fields; AI by Workato → Analyze text; deterministic JavaScript scoring. **Does not call ZoomInfo or NeverBounce.**
-5. **Salesforce (proposed):** Persist the evaluated result as a `Signal__c` record via the standard Salesforce connector. Relationship population from source Contact/Account IDs is a separate Salesforce design concern (not implemented in this repo).
+## Proposed production architecture (designed — not deployed here)
 
-Routing and priority thresholds are **not finalized**.
+1. **Assumed upstream person DQ:** ZoomInfo enrich + NeverBounce verify on Marketo person create; results stored on the person.
+2. **Assumed Marketo eligibility gate:** Before webhook—Salesforce Contact/Account IDs and applicable DQ/suppression checks (exact thresholds TBD). Fail → no webhook.
+3. **Marketo → Workato:** Qualifying signal payload (activity, person/company, stored enrich/verify, SFDC IDs).
+4. **Workato (proposed):** Validate required IDs; AI Analyze text; deterministic scoring; create a Salesforce `Signal__c` for **each** successfully evaluated signal (**Marketing Nurture**, **Triaged**, and **Sales**)—not Sales-only. No ZoomInfo/NeverBounce calls in this recipe. Workato does **not** return individual decisions to Marketo or update Contact status.
+5. **Salesforce (proposed):** Associate the signal with the Contact; process `Signal__c`; update the Contact’s **persistent** funnel status. Precedence: `Marketing Nurture < Triaged < Sales` (Nurture can escalate to Triaged/Sales; Triaged can escalate to Sales; Nurture cannot overwrite Triaged; neither can overwrite Sales; Sales is never downgraded; repeating the same status should not force unnecessary updates). Per-signal outcome ≠ Contact funnel status.
+6. **SF → Marketo sync (existing pattern):** Contact status becomes available in Marketo for segmentation, nurture, and suppression.
+7. **Slack (proposed):** Technical alerts only when handoff, evaluation, or `Signal__c` create fails—not for normal Nurture/Triaged/Sales outcomes.
+
+**Ownership:** Marketo sends signals and consumes synced Contact status. Workato evaluates and creates `Signal__c`. Salesforce owns Contact status and precedence.
 
 ## ZoomInfo and NeverBounce
 
@@ -26,7 +32,7 @@ Routing and priority thresholds are **not finalized**.
 | `enrichment/zoominfo_enrichment.js` | Reference mock for **upstream** person-level ZoomInfo enrich |
 | `verification/neverbounce_verification.js` | Reference mock for **upstream** person-level NeverBounce verify |
 
-These are **not** invoked by the signal-level Workato recipe and are **not** called once per signal. Signal scoring consumes results already present on the payload when provided.
+Not invoked by the signal recipe; scoring consumes payload-carried results when present.
 
 ## Repository structure
 
@@ -34,20 +40,21 @@ These are **not** invoked by the signal-level Workato recipe and are **not** cal
 |------|---------|
 | `ai/` | Analyze text prompt and expected JSON contract |
 | `scoring/` | Deterministic ICP + data-cleanliness scoring |
-| `enrichment/` | Upstream ZoomInfo reference implementation (mocked) |
-| `verification/` | Upstream NeverBounce reference implementation (mocked) |
-| `examples/` | Input payloads, AI eval examples, outputs, verification shape samples |
+| `enrichment/` | Upstream ZoomInfo reference mock |
+| `verification/` | Upstream NeverBounce reference mock |
+| `examples/` | Input payloads, AI eval examples, illustrative outputs |
+| `docs/SUBMISSION.md` | Google Doc–oriented write-up |
+| `docs/salesforce_signal_c_spec.md` | Proposed `Signal__c` + Contact status notes |
 
 ## Status
 
 | Piece | Status |
 |-------|--------|
-| AI prompt, scoring, examples | **Implemented in this repository** |
+| AI prompt, scoring, examples | **Implemented** in this repository |
 | ZoomInfo / NeverBounce modules | **Reference mocks** for upstream person DQ |
 | Marketo programs + eligibility gate | **Assumed** — not built here |
-| Workato signal recipe | **Proposed** — not deployed or live-tested |
-| Salesforce `Signal__c` create / lookups | **Proposed** — not deployed or tested in this repo |
-| Routing / priority | **Unresolved** |
+| Workato recipe, live AI, SF Create, Slack | **Proposed** — not deployed or live-tested |
+| SF Contact status precedence / sync | **Proposed Salesforce-owned** — not coded here |
 
 ## Local inspection
 
