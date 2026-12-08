@@ -1,7 +1,7 @@
 {
   "signalId": "sig_12345",
   "status": null,
-  "_comment": "EXAMPLE ONLY — illustrative Salesforce/handoff projection, NOT the raw scoreSignal() return shape. Scoring does not generate route, priority, or reasons (all null here). Assumes stored NeverBounce result=valid from upstream person DQ. Routing/priority unresolved. Catchall/unknown email points remain provisional.",
+  "_comment": "EXAMPLE ONLY — illustrative scoring result for examples/inputs/standard_signal.json + examples/ai/standard_signal_evaluation.json. Matches actual scoreSignal() runtime (ICP 90, data cleanliness 85). standard_signal.json has no emailVerification, so email validity scores provisional unknown (15/30). This is not a production signal outcome or Contact status decision (both use Sales Routed / Triaged / Marketing Nurture) or a Salesforce handoff payload. Production mapping rules remain TBD. Legacy decision.route / decision.priority fields are null placeholders only.",
   "person": {
     "email": "jordan.lee@brightpath-retail.example",
     "firstName": "Jordan",
@@ -23,7 +23,7 @@
     "route": null,
     "priority": null,
     "icpScore": 90,
-    "dataCleanlinessScore": 100,
+    "dataCleanlinessScore": 85,
     "signalIntent": "high",
     "reasons": null
   },
@@ -70,16 +70,17 @@
       ]
     },
     "dataCleanliness": {
-      "total": 100,
+      "total": 85,
       "maxTotal": 100,
-      "provisional": false,
+      "provisional": true,
       "categories": [
         {
           "category": "email_validity",
-          "points": 30,
+          "points": 15,
           "maxPoints": 30,
-          "tier": "neverbounce_valid",
-          "explanation": "Syntax valid; NeverBounce result=\"valid\" → 30/30. Flags preserved from provider; catchall/unknown are not auto-blocked."
+          "tier": "verification_missing",
+          "explanation": "Valid syntax but no NeverBounce emailVerification on signal → 15/30 (treated as unknown). Syntax does not prove deliverability.",
+          "provisional": true
         },
         {
           "category": "email_domain_company_match",
@@ -107,7 +108,7 @@
               "classification": "clean",
               "reviewRequired": false
             },
-            "neverbounceResult": "valid"
+            "neverbounceResult": null
           }
         }
       ]

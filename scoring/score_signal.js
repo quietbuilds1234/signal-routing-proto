@@ -2,7 +2,15 @@
  * Deterministic ICP + data-cleanliness scoring for the **signal** Workato recipe.
  * Expects Marketo payload fields plus any stored ZoomInfo/NeverBounce results from the
  * upstream global person data-quality process. Does not call ZoomInfo or NeverBounce.
- * Runs after AI by Workato Analyze text. Does not apply routing/priority or create Signal__c.
+ * Runs after AI by Workato Analyze text.
+ *
+ * This module does **not** assign a production signal outcome, update Contact status, or
+ * create Salesforce Signal__c records. Signal outcomes and Contact statuses both use
+ * Sales Routed / Triaged / Marketing Nurture (separate concepts; Salesforce owns status
+ * precedence). Those are proposed Workato/Salesforce steps outside this prototype.
+ * The response field outcome: "scored" means successful prototype processing only—it is
+ * not a production signal outcome. Legacy scoring.routing / scoring.priority remain null
+ * placeholders; production outcome mapping rules are TBD.
  *
  * Usage: node scoring/score_signal.js [signal.json] [ai_evaluation.json]
  */
@@ -81,6 +89,7 @@ function scoreSignal(signal, aiEvaluation) {
     });
   }
 
+  // outcome: "scored" = prototype processing succeeded (not Sales Routed / Triaged / Marketing Nurture).
   return {
     ok: true,
     outcome: 'scored',
@@ -93,6 +102,7 @@ function scoreSignal(signal, aiEvaluation) {
       clearlyFraudulentOverride: dataCleanliness.clearlyFraudulentOverride === true,
       provisional: icp.provisional || dataCleanliness.provisional,
       decisionNeeded,
+      // Legacy placeholders only — not production signal outcomes or Contact status.
       routing: null,
       priority: null,
     },

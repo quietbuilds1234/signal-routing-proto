@@ -2,7 +2,7 @@
 
 Use this prompt with **AI by Workato → Analyze text** after Workato has validated that `sfdc.contactId` and `sfdc.accountId` are present. Marketo is assumed to send this webhook only for people who passed an upstream **eligibility gate** (Salesforce Contact/Account IDs, global email/DQ requirements, and not suppressed by disposable/invalid/spam-list rules). Person-level ZoomInfo enrichment and NeverBounce verification are assumed to have already run in a **separate global Marketo person data-quality process**; their results (when present) arrive on the webhook payload. The signal recipe does **not** call ZoomInfo or NeverBounce and does **not** re-decide person eligibility.
 
-The model interprets signal context and returns **structured classifications with evidence**. Deterministic JavaScript calculates scores. Do **not** assign final numerical scores or choose a final route. Do **not** confuse `suspiciousSubmission` (signal-level spam/fabrication assessment) with upstream person eligibility, enrichment, or email verification.
+The model interprets signal context and returns **structured classifications with evidence**. Deterministic JavaScript calculates scores. This AI evaluation is **one input** into Workato’s proposed production evaluation process (alongside deterministic scoring). Do **not** assign final numerical scores. Do **not** assign a production signal outcome or a persistent Contact status (both use the labels **Sales Routed** / **Triaged** / **Marketing Nurture**). Do **not** confuse `suspiciousSubmission` (signal-level spam/fabrication assessment) with upstream person eligibility, enrichment, or email verification.
 
 Salesforce Contact and Account IDs are required prerequisites supplied by Marketo. Do not treat their presence as enrichment quality, do not verify Contact–Account association, and do not invent CRM lookup results or vendor API calls.
 
@@ -89,7 +89,7 @@ Also return `suspiciousSubmission.reason` (concise) and `suspiciousSubmission.re
 - Disposable-domain detection is handled by deterministic code (Castle list); you may still flag fabricated content independently.
 - Do **not** assign final ICP/data-cleanliness/intent **numerical scores**.
 - Do **not** award or imply data-cleanliness credit for Salesforce lookups or CRM verification (Workato does not call Salesforce).
-- Do **not** select or recommend a final route or priority. Routing/priority thresholds are unresolved and decided outside this prompt.
+- Do **not** assign, recommend, or imply a production signal outcome or Contact status (Sales Routed / Triaged / Marketing Nurture). Score/classification → signal outcome mapping rules are unresolved production decisions outside this prompt.
 - Keep evidence quotes short and tied to payload fields. Use the supplied person and company information as given.
 
 ### Output format
@@ -137,7 +137,7 @@ Respond with a single JSON object only (no markdown fences):
       "review_suggested": true
     }
   ],
-  "notes": "<optional short caveats; no routing recommendation>"
+  "notes": "<optional short caveats; no signal outcome or Contact status recommendation>"
 }
 ```
 
