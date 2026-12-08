@@ -6,24 +6,25 @@ Technical prototype for **signal-level** AI evaluation and deterministic ICP / d
 
 ## What this repository implements
 
-- Structured AI evaluation of a buying signal (prompt + example outputs).
+- AI evaluation **prompt** and example evaluation JSON (classification contract—not a live AI integration).
 - Deterministic JavaScript scoring for ICP and data cleanliness (`scoring/score_signal.js`).
 - Representative Marketo-style input payloads and illustrative outputs/errors.
 - Reference contracts for upstream ZoomInfo enrichment and NeverBounce verification (mocked locally; not live vendor calls).
 
-This repo does **not** implement Workato recipes, Salesforce Create, Contact status automation, Slack notifications, or Marketo callbacks.
+This repo does **not** implement Workato orchestration, live AI evaluation, Salesforce `Signal__c` creation, Contact status automation, Slack notifications, Marketo synchronization, or Marketo decision callbacks.
 
 ## Proposed production architecture (designed — not deployed here)
 
-1. **Assumed upstream person DQ:** ZoomInfo enrich + NeverBounce verify on Marketo person create; results stored on the person.
+1. **Assumed upstream person DQ:** ZoomInfo enrich + NeverBounce verify on Marketo person create; results stored on the person (not repeated per signal).
 2. **Assumed Marketo eligibility gate:** Before webhook—Salesforce Contact/Account IDs and applicable DQ/suppression checks (exact thresholds TBD). Fail → no webhook.
 3. **Marketo → Workato:** Qualifying signal payload (activity, person/company, stored enrich/verify, SFDC IDs).
-4. **Workato (proposed):** Validate required IDs; AI Analyze text; deterministic scoring; create a Salesforce `Signal__c` for **each** successfully evaluated signal (**Marketing Nurture**, **Triaged**, and **Sales**)—not Sales-only. No ZoomInfo/NeverBounce calls in this recipe. Workato does **not** return individual decisions to Marketo or update Contact status.
-5. **Salesforce (proposed):** Associate the signal with the Contact; process `Signal__c`; update the Contact’s **persistent** funnel status. Precedence: `Marketing Nurture < Triaged < Sales` (Nurture can escalate to Triaged/Sales; Triaged can escalate to Sales; Nurture cannot overwrite Triaged; neither can overwrite Sales; Sales is never downgraded; repeating the same status should not force unnecessary updates). Per-signal outcome ≠ Contact funnel status.
-6. **SF → Marketo sync (existing pattern):** Contact status becomes available in Marketo for segmentation, nurture, and suppression.
-7. **Slack (proposed):** Technical alerts only when handoff, evaluation, or `Signal__c` create fails—not for normal Nurture/Triaged/Sales outcomes.
+4. **Workato (proposed):** Validate required IDs; AI-assisted classification; deterministic JavaScript scoring; **produce and record a per-signal outcome**. Production mapping from scores/classifications → Marketing Nurture / Triaged / Sales is **still TBD**—do not invent thresholds. Create a Salesforce `Signal__c` for **every** successfully evaluated qualifying signal, regardless of outcome. No ZoomInfo/NeverBounce calls in this recipe. Workato does **not** update Contact status or send individual decision callbacks to Marketo.
+5. **Salesforce (proposed):** Process `Signal__c`; associate with Contact (and Account where applicable); apply Contact status **precedence** using the **recorded per-signal outcome** and the Contact’s **existing** status. Salesforce does **not** invent the per-signal outcome. Contact status is persistent and distinct from an individual signal’s outcome.
+6. **Contact status precedence:** `Marketing Nurture < Triaged < Sales` — escalate only; Nurture cannot overwrite Triaged; neither can overwrite Sales; Sales is never downgraded; repeating the same status should not force unnecessary Contact updates.
+7. **SF → Marketo sync (existing pattern):** Contact status becomes available in Marketo for segmentation, nurture, and suppression.
+8. **Slack (proposed):** Technical alerts only when handoff, evaluation, or `Signal__c` create fails—not for normal business outcomes.
 
-**Ownership:** Marketo sends signals and consumes synced Contact status. Workato evaluates and creates `Signal__c`. Salesforce owns Contact status and precedence.
+**Ownership:** Marketo sends signals and consumes synced Contact status. Workato evaluates, records the per-signal outcome, and creates `Signal__c`. Salesforce owns Contact status and precedence.
 
 ## ZoomInfo and NeverBounce
 
@@ -43,8 +44,6 @@ Not invoked by the signal recipe; scoring consumes payload-carried results when 
 | `enrichment/` | Upstream ZoomInfo reference mock |
 | `verification/` | Upstream NeverBounce reference mock |
 | `examples/` | Input payloads, AI eval examples, illustrative outputs |
-| `docs/SUBMISSION.md` | Google Doc–oriented write-up |
-| `docs/salesforce_signal_c_spec.md` | Proposed `Signal__c` + Contact status notes |
 
 ## Status
 
@@ -54,6 +53,7 @@ Not invoked by the signal recipe; scoring consumes payload-carried results when 
 | ZoomInfo / NeverBounce modules | **Reference mocks** for upstream person DQ |
 | Marketo programs + eligibility gate | **Assumed** — not built here |
 | Workato recipe, live AI, SF Create, Slack | **Proposed** — not deployed or live-tested |
+| Per-signal outcome mapping rules | **Unresolved** — production TBD |
 | SF Contact status precedence / sync | **Proposed Salesforce-owned** — not coded here |
 
 ## Local inspection
