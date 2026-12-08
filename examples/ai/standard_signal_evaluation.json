@@ -1,0 +1,48 @@
+{
+  "signalId": "sig_12345",
+  "evaluations": {
+    "industryFit": {
+      "classification": "strong_direct",
+      "evidence": [
+        "company.industry=Retail",
+        "physicalLocationCount=20 supports multi-site retail security use cases"
+      ],
+      "confidence": "high"
+    },
+    "facilityProfile": {
+      "facilityType": "multi_site_retail",
+      "operationalComplexity": "high",
+      "evidence": [
+        "Retail stores are public-facing with inventory and after-hours risk",
+        "Contact facilityLocation distinct from headquartersLocation"
+      ],
+      "confidence": "medium"
+    },
+    "buyingInfluence": {
+      "classification": "relevant_director",
+      "evidence": ["person.jobTitle=Director of Security"],
+      "confidence": "high"
+    },
+    "signalIntent": {
+      "classification": "high",
+      "nature": "demo_request",
+      "evidence": [
+        "signalType=demo_request",
+        "formName=Physical Security Demo Request"
+      ],
+      "confidence": "high"
+    },
+    "suspiciousSubmission": {
+      "classification": "clean",
+      "reason": "Person, company, title, and industry are internally consistent; no gibberish or test-pattern indicators.",
+      "reviewRequired": false,
+      "evidence": [
+        "Coherent retail security demo request",
+        "Job title aligns with company industry"
+      ],
+      "confidence": "high"
+    }
+  },
+  "flags": [],
+  "notes": "Illustrative AI output for scoring demos. Not model-generated at runtime in this prototype."
+}

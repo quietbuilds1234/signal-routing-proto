@@ -1,0 +1,19 @@
+{
+  "_comment": "Internal emailVerification shape (mock). In the architecture, this result is produced by the assumed global person DQ process and carried on the signal payload—not by the signal Workato recipe.",
+  "provider": "neverbounce",
+  "email": "jordan.lee@brightpath-retail.example",
+  "result": "valid",
+  "flags": ["has_dns", "has_dns_mx"],
+  "suggestedCorrection": "",
+  "executionTimeMs": 412,
+  "raw": {
+    "status": "success",
+    "result": "valid",
+    "flags": ["has_dns", "has_dns_mx"],
+    "suggested_correction": "",
+    "retry_token": "",
+    "execution_time": 412,
+    "_mock": true
+  },
+  "technical": null
+}

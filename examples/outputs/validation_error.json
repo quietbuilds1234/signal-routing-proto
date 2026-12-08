@@ -1,0 +1,30 @@
+{
+  "_comment": "EXAMPLE ONLY. Defensive Workato validation if SFDC IDs are missing on the payload. In the intended architecture, Marketo's eligibility gate should prevent the webhook; this remains a technical/validation error—not a routing decision.",
+  "signalId": "sig_12345",
+  "status": "error",
+  "person": {
+    "email": "riley.park@example-signal.example",
+    "firstName": "Riley",
+    "lastName": "Park",
+    "jobTitle": "Security Manager",
+    "facilityLocation": "Seattle, WA",
+    "contactId": null
+  },
+  "company": {
+    "name": "Example Signal Co",
+    "website": "example-signal.example",
+    "industry": "Retail",
+    "headquartersLocation": "Seattle, WA",
+    "physicalLocationCount": 8,
+    "accountId": null
+  },
+  "decision": null,
+  "warnings": [],
+  "error": {
+    "code": "missing_sfdc_ids",
+    "message": "Salesforce Contact ID and Account ID are required. Marketo must send the signal only after Lead-to-Contact conversion has succeeded.",
+    "source": "validation",
+    "retryable": false,
+    "missingFields": ["sfdc.contactId", "sfdc.accountId"]
+  }
+}

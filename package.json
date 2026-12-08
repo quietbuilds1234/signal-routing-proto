@@ -1,0 +1,14 @@
+{
+  "name": "signal-routing-proto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signal Routing prototype — Marketo signal scoring (AI + deterministic). ZoomInfo/NeverBounce modules are reference mocks for an assumed upstream global person data-quality process.",
+  "scripts": {
+    "score": "node scoring/score_signal.js",
+    "enrich": "node enrichment/zoominfo_enrichment.js",
+    "verify-email": "node verification/neverbounce_verification.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

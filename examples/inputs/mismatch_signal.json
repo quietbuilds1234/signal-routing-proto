@@ -1,0 +1,30 @@
+{
+  "_comment": "Email≠website → cannot-assess (15/30); no auto-warn. Stored ZoomInfo domain conflict on payload alone → 5/30 + warning (signal recipe does not call ZoomInfo).",
+  "signalId": "sig_12345",
+  "email": "casey.brooks@othercorp.example",
+  "signalType": "form_submission",
+  "signalTimestamp": "2025-06-18T11:45:00Z",
+  "source": "marketo",
+  "formName": "Physical Security Demo Request",
+  "formSubmittedAt": "2025-06-18T11:40:00Z",
+  "webinarName": null,
+  "eventName": null,
+  "sfdc": {
+    "contactId": "003XX000004W2X3",
+    "accountId": "001XX000003Y4Z5"
+  },
+  "person": {
+    "firstName": "Casey",
+    "lastName": "Brooks",
+    "jobTitle": "Security Program Lead",
+    "facilityLocation": "Tampa, FL"
+  },
+  "company": {
+    "name": "Pinecrest Hospitality",
+    "website": "pinecrest-hospitality.example",
+    "industry": "Hospitality",
+    "headquartersLocation": "Orlando, FL",
+    "physicalLocationCount": 32
+  },
+  "metadata": {}
+}

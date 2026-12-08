@@ -1,0 +1,46 @@
+{
+  "signalId": "sig_12345",
+  "evaluations": {
+    "industryFit": {
+      "classification": "unknown",
+      "evidence": ["company.industry missing or incoherent with form text"],
+      "confidence": "low"
+    },
+    "facilityProfile": {
+      "facilityType": "unknown",
+      "operationalComplexity": "unknown",
+      "evidence": ["Insufficient coherent facility context"],
+      "confidence": "low"
+    },
+    "buyingInfluence": {
+      "classification": "unknown",
+      "evidence": ["jobTitle appears nonsensical"],
+      "confidence": "low"
+    },
+    "signalIntent": {
+      "classification": "unknown",
+      "nature": "form_submission",
+      "evidence": ["Form free-text responses are gibberish"],
+      "confidence": "low"
+    },
+    "suspiciousSubmission": {
+      "classification": "highly_suspicious",
+      "reason": "Fabricated-looking name/company pairing with gibberish form responses and test-pattern content.",
+      "reviewRequired": true,
+      "evidence": [
+        "Nonsensical company name",
+        "Irrelevant/gibberish form fields",
+        "Title inconsistent with stated industry"
+      ],
+      "confidence": "high"
+    }
+  },
+  "flags": [
+    {
+      "code": "suspicious_submission",
+      "message": "AI flagged highly_suspicious fabrication indicators.",
+      "review_suggested": true
+    }
+  ],
+  "notes": "Illustrative AI output for spam scoring demos only."
+}

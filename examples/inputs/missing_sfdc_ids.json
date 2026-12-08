@@ -1,0 +1,29 @@
+{
+  "signalId": "sig_12345",
+  "email": "riley.park@example-signal.example",
+  "signalType": "demo_request",
+  "signalTimestamp": "2025-07-01T09:10:00Z",
+  "source": "marketo",
+  "formName": "Physical Security Demo Request",
+  "formSubmittedAt": "2025-07-01T09:05:00Z",
+  "webinarName": null,
+  "eventName": null,
+  "sfdc": {
+    "contactId": null,
+    "accountId": null
+  },
+  "person": {
+    "firstName": "Riley",
+    "lastName": "Park",
+    "jobTitle": "Security Manager",
+    "facilityLocation": "Seattle, WA"
+  },
+  "company": {
+    "name": "Example Signal Co",
+    "website": "example-signal.example",
+    "industry": "Retail",
+    "headquartersLocation": "Seattle, WA",
+    "physicalLocationCount": 8
+  },
+  "metadata": {}
+}

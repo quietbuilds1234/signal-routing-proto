@@ -1,0 +1,34 @@
+{
+  "signalId": "sig_12345",
+  "email": "sam.okonkwo@harborline-grocers.example",
+  "signalType": "form_submission",
+  "signalTimestamp": "2025-02-03T16:12:00Z",
+  "source": "marketo",
+  "formName": "Multi-Site Access Control Assessment",
+  "formSubmittedAt": "2025-02-03T16:08:00Z",
+  "webinarName": null,
+  "eventName": null,
+  "sfdc": {
+    "contactId": "003XX000004E6F7",
+    "accountId": "001XX000003G8H9"
+  },
+  "person": {
+    "firstName": "Sam",
+    "lastName": "Okonkwo",
+    "jobTitle": "VP of Store Operations",
+    "facilityLocation": "Naperville, IL"
+  },
+  "company": {
+    "name": "Harborline Grocers",
+    "website": "harborline-grocers.example",
+    "industry": "Retail",
+    "headquartersLocation": "Chicago, IL",
+    "physicalLocationCount": 85
+  },
+  "metadata": {
+    "formFields": {
+      "primaryInterest": "Access control for retail stores",
+      "requestedFollowUp": true
+    }
+  }
+}

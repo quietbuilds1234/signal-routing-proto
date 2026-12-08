@@ -1,0 +1,30 @@
+{
+  "signalId": "sig_12345",
+  "email": "jordan.lee@brightpath-retail.example",
+  "signalType": "demo_request",
+  "signalTimestamp": "2025-01-15T14:30:00Z",
+  "source": "marketo",
+  "formName": "Physical Security Demo Request",
+  "formSubmittedAt": "2025-01-15T14:25:00Z",
+  "webinarName": null,
+  "eventName": null,
+  "sfdc": {
+    "contactId": "003XX000004A1B2",
+    "accountId": "001XX000003C4D5"
+  },
+  "person": {
+    "firstName": "Jordan",
+    "lastName": "Lee",
+    "jobTitle": "Director of Security",
+    "facilityLocation": "Round Rock, TX"
+  },
+  "company": {
+    "name": "BrightPath Retail",
+    "website": "brightpath-retail.example",
+    "industry": "Retail",
+    "headquartersLocation": "Austin, TX",
+    "physicalLocationCount": 20,
+    "employeeCount": 2500
+  },
+  "metadata": {}
+}
