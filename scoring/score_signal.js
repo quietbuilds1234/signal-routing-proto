@@ -23,7 +23,7 @@ const path = require('path');
 const {
   validateSfdcIds,
   buildValidationErrorResponse,
-} = require('../enrichment/zoominfo_enrichment');
+} = require('./sfdc_validation');
 const { scoreIcp } = require('./icp');
 const { scoreDataCleanliness } = require('./data_cleanliness');
 

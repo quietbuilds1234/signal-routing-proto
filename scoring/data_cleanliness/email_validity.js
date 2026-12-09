@@ -9,7 +9,8 @@ const MAX_POINTS = 30;
  * payload (global person data-quality process) + separate syntax check.
  * The signal recipe does not call NeverBounce.
  *
- * Prefer signal.emailVerification (see verification/ reference mock for shape).
+ * Prefer signal.emailVerification from upstream person DQ when present.
+ * Expected shape: { result, flags?, technical? }.
  * Result values: valid | invalid | disposable | catchall | unknown
  *
  * Partial catchall / unknown points are provisional. Timeout/API error on a stored

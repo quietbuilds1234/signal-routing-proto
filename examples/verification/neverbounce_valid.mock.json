@@ -1,9 +1,0 @@
-{
-  "_comment": "MOCK NeverBounce API v4 single/check body for Process 1 (global person DQ) reference — not live traffic; not a signal-recipe call.",
-  "status": "success",
-  "result": "valid",
-  "flags": ["has_dns", "has_dns_mx"],
-  "suggested_correction": "",
-  "retry_token": "",
-  "execution_time": 412
-}
