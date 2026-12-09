@@ -2,8 +2,6 @@
 
 Prototype for **signal-level** evaluation: an AI classification prompt plus deterministic ICP and data-cleanliness scoring. Intended to run as the decisioning logic inside a Workato workflow when Marketo sends a qualifying buying signal.
 
-**Public repo:** https://github.com/quietbuilds1234/signal-routing-proto
-
 ## What this repository implements
 
 - AI evaluation **prompt** and example evaluation JSON (classification contract—not a live AI integration).
